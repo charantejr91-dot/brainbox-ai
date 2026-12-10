@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainBox AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080b16;
+    color: white;
+    height: 100vh;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #101525;
+    padding: 20px;
+    border-right: 1px solid #252b40;
+}
+
+.logo {
+    color: #a99cff;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.new-chat {
+    width: 100%;
+    padding: 13px;
+    background: #7665ff;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.sidebar p {
+    color: #9299ad;
+    margin-top: 30px;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    padding: 20px;
+    border-bottom: 1px solid #252b40;
+    font-size: 18px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 8%;
+}
+
+.welcome {
+    text-align: center;
+    margin-top: 12vh;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.welcome span {
+    color: #9585ff;
+}
+
+.welcome p {
+    color: #aab0c5;
+}
+
+.message {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 16px;
+    border-radius: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.user {
+    background: #252b45;
+}
+
+.bot {
+    background: #151d31;
+    color: #e4e5f0;
+}
+
+.input-area {
+    padding: 20px;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.input-box {
+    display: flex;
+    background: #171d30;
+    border: 1px solid #444b70;
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.input-box textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    resize: none;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.input-box button {
+    background: #7665ff;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.note {
+    text-align: center;
+    color: #777f98;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+@media(max-width:600px) {
+    .sidebar {
+        width: 75px;
+        padding: 10px;
+    }
+
+    .logo {
+        font-size: 13px;
+    }
+
+    .new-chat {
+        font-size: 11px;
+        padding: 10px 3px;
+    }
+
+    .messages {
+        padding: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">✦ BrainBox</div>
+
+        <button class="new-chat" onclick="newChat()">
+            + New Chat
+        </button>
+
+        <p>YOUR AI ASSISTANT</p>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            ✦ BrainBox AI
+        </div>
+
+        <div class="messages" id="messages">
+
+            <div class="welcome" id="welcome">
+                <h1>Hello! Welcome to <span>BrainBox AI</span></h1>
+                <p>How can I help you today?</p>
+            </div>
+
+        </div>
+
+        <div class="input-area">
+
+            <div class="input-box">
+                <textarea
+                    id="prompt"
+                    rows="1"
+                    placeholder="Ask BrainBox anything..."
+                    onkeydown="handleKey(event)"
+                ></textarea>
+
+                <button onclick="sendMessage()">
+                    Send ➤
+                </button>
+            </div>
+
+            <div class="note">
+                BrainBox AI — Your Smart AI Assistant
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+async function sendMessage() {
+    let input = document.getElementById("prompt");
+    let message = input.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    let welcome = document.getElementById("welcome");
+
+    if (welcome) {
+        welcome.remove();
+    }
+
+    let messages = document.getElementById("messages");
+
+    let userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = "You: " + message;
+
+    messages.appendChild(userMessage);
+
+    let botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+    botMessage.textContent = "BrainBox AI: Thinking...";
+
+    messages.appendChild(botMessage);
+
+    input.value = "";
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed");
+        }
+
+        botMessage.textContent =
+            "BrainBox AI: " + data.reply;
+
+    } catch (error) {
+        botMessage.textContent =
+            "BrainBox AI: Error - " + error.message;
+    }
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+
+function handleKey(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+}
+
+
+function newChat() {
+    document.getElementById("messages").innerHTML = `
+        <div class="welcome" id="welcome">
+            <h1>Hello! Welcome to <span>BrainBox AI</span></h1>
+            <p>How can I help you today?</p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
