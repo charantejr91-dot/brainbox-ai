@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b16">
-<title>BrainBox AI</title>
+<title>GLORO AI</title>
 
 <style>
 * {
@@ -277,7 +277,7 @@ body {
 
     <aside class="sidebar">
 
-        <div class="logo">✦ BrainBox</div>
+        <div class="logo">✦ GLORO AI</div>
 
         <button class="new-chat" onclick="newChat()">
             + New Chat
@@ -290,13 +290,13 @@ body {
     <main class="main">
 
         <div class="topbar">
-            ✦ BrainBox AI
+            ✦ GLORO AI AI
         </div>
 
         <div class="messages" id="messages">
 
             <div class="welcome" id="welcome">
-                <h1>Hello! Welcome to <span>BrainBox AI</span></h1>
+                <h1>Hello! Welcome to <span>GLORO AI AI</span></h1>
                 <p>How can I help you today?</p>
             </div>
 
@@ -309,7 +309,7 @@ body {
                 <textarea
                     id="prompt"
                     rows="1"
-                    placeholder="Ask BrainBox anything..."
+                    placeholder="Ask GLORO AI anything..."
                     onkeydown="handleKey(event)"
                 ></textarea>
 
@@ -320,7 +320,7 @@ body {
             </div>
 
             <div class="note">
-                BrainBox AI — Your Smart AI Assistant
+                GLORO AI AI — Your Smart AI Assistant
             </div>
 
         </div>
@@ -362,7 +362,7 @@ async function sendMessage() {
 
     let botMessage = document.createElement("div");
     botMessage.className = "message bot";
-    botMessage.textContent = "BrainBox AI: Thinking...";
+    botMessage.textContent = "GLORO AI AI: Thinking...";
 
     messages.appendChild(botMessage);
 
@@ -404,12 +404,12 @@ async function sendMessage() {
         }
 
         botMessage.textContent =
-            "BrainBox AI: " + data.reply;
+            "GLORO AI AI: " + data.reply;
 
     } catch (error) {
 
         botMessage.textContent =
-            "BrainBox AI: " + error.message;
+            "GLORO AI AI: " + error.message;
 
     } finally {
 
@@ -432,7 +432,7 @@ function newChat() {
 
     document.getElementById("messages").innerHTML = `
         <div class="welcome" id="welcome">
-            <h1>Hello! Welcome to <span>BrainBox AI</span></h1>
+         <h1>Hello! Welcome to <span>GLORO AI</span></h1>
             <p>How can I help you today?</p>
         </div>
     `;
